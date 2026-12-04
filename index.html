@@ -80,6 +80,7 @@ h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 8px}
 .key .k20{border-top:4px solid #2f74c9}.key .k30{border-top:4px solid #c9342f}
 /* empty shelf */
 .empty .shelf{justify-content:center;gap:0}
+#physics .sign{margin-left:auto;margin-right:auto}
 .ghost{flex:none;width:58px;border:2px dashed #ffffff22;border-bottom:0;border-radius:5px 5px 0 0;margin:0 3px}
 .sign{align-self:center;margin:0 18px 34px;background:#fbf6e9;color:#3a2410;padding:14px 22px;border-radius:3px;font-size:clamp(22px,3vw,28px);font-weight:600;line-height:1.1;text-align:center;transform:rotate(-3deg);box-shadow:0 6px 12px #0008;position:relative}
 .sign::before{content:"";position:absolute;top:-7px;left:50%;width:36px;height:14px;margin-left:-18px;background:#f3e7b0cc;transform:rotate(4deg)}
@@ -130,18 +131,23 @@ footer{margin-top:20px;color:var(--soft);font-size:14px;text-align:center}
     <p class="blurb" aria-live="polite"></p>
   </section>
 
-  <section class="case empty" id="physics" aria-labelledby="hphys">
+  <section class="case" id="physics" aria-labelledby="hphys">
     <div class="frame">
-      <div class="top"><div class="plate"><h2 id="hphys">Physics</h2><span>No games yet</span></div></div>
+      <div class="top"><div class="plate"><h2 id="hphys">Physics</h2><span>1 game</span></div></div>
       <div class="shelf">
-        <span class="ghost" style="height:178px" aria-hidden="true"></span>
+        <a class="book" href="projectile-tanks.html" style="--c:#4f6b2a;--h:282px;--w:74px" data-d="Physics 20. Projectile motion with no air resistance. Take turns against the computer or a classmate: calculate the launch angle or speed, fire, and a correct answer earns a Precision Shell. The ground craters and hit tanks get knocked back.">
+          <span class="t">Projectile Tanks</span>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 30q14-26 28-4" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><g fill="#fff"><rect x="5" y="31" width="14" height="4" rx="2"/><path d="M7 31l2-4h6l2 4z"/><rect x="11" y="24" width="7" height="2.4" rx="1.2" transform="rotate(-40 12 25)"/></g><circle cx="34" cy="27" r="2.6" fill="#fff"/></svg>
+          <span class="lab l20"><small>PHYS</small><b>20</b></span>
+        </a>
         <span class="ghost" style="height:204px" aria-hidden="true"></span>
-        <div class="sign">Coming soon<small>New games are on the way</small></div>
+        <span class="ghost" style="height:178px" aria-hidden="true"></span>
+        <div class="sign">More coming<small>New physics games on the way</small></div>
         <span class="ghost" style="height:190px" aria-hidden="true"></span>
-        <span class="ghost" style="height:166px" aria-hidden="true"></span>
       </div>
       <div class="lip"></div><div class="foot"></div>
     </div>
+    <p class="blurb" aria-live="polite"></p>
   </section>
 
   <footer>Science Labs · Biology and Physics · Alberta</footer>
