@@ -3,118 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Find your course's shelf and pick a game to play.">
-<title>Science Games</title>
+<meta name="description" content="Science Labs: pick a shelf, pick a book, start playing.">
+<title>Science Labs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE playful school library, still tidy enough for teens
-   IDEA a classroom bookcase: one shelf per course, each game a coloured book spine
-   PICTURE wooden shelves with brass label plates; books lift when pointed at
-   COLOUR dark room wall, warm walnut wood, brass plates, one strong colour per book
-   TYPE Fredoka for plates and spines, Nunito for text */
-:root{--wall:#141a22;--ink:#f3f6f4;--soft:#b9c4c0;--wood:#6a4325;--woodlo:#4a2d17;--woodhi:#9a6a3e;--back:#2a1a0f;--brass:#e3c065;--gold:#ffcc33}
+/* VOICE playful school library, tidy enough for teens
+   IDEA a real classroom bookcase: one shelf per subject, each game a cloth-bound book with a library spine label
+   PICTURE walnut case with a lit back panel, thick front lip, gilt-banded spines, white course stickers
+   COLOUR dark room wall, warm walnut, brass plates, one strong colour per book
+   TYPE Fredoka for plates, spines and labels, Nunito for text */
+:root{--wall:#151a21;--ink:#f3f6f4;--soft:#b9c4c0;--wood:#6b4226;--woodlo:#3e2412;--woodhi:#a0703f;--brass:#e3c065;--gold:#ffcc33}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--wall);background-image:repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 64px);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
-h1,h2,.book .t,.sign{font-family:Fredoka,Nunito,sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:clamp(24px,5vw,52px) max(4vw,16px) 40px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px}
-.intro{color:var(--soft);max-width:60ch;margin:0 0 28px}
-.case{scroll-margin-top:16px;margin-bottom:38px}
-.frame{background:var(--wood);background-image:repeating-linear-gradient(90deg,#00000018 0 1px,transparent 1px 7px,#ffffff0a 7px 8px,transparent 8px 19px);border-radius:8px;padding:0 14px;box-shadow:0 18px 30px #0007}
-.top{display:flex;justify-content:center;padding:12px 0}
-.plate{background:linear-gradient(180deg,#f3d98a,var(--brass) 45%,#a87b25);color:#3a2410;border-radius:6px;padding:6px 22px 7px;text-align:center;box-shadow:inset 0 1px 0 #fff8,0 2px 0 #3a2410,0 4px 8px #0006;position:relative}
-.plate::before,.plate::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#7a5718;box-shadow:inset 0 1px 0 #0005}
-.plate::before{left:8px}.plate::after{right:8px}
-.plate h2{margin:0;font-size:clamp(22px,3vw,28px);line-height:1.1}
-.plate span{display:block;font-size:13px;font-weight:800;opacity:.85}
-.shelf{background:linear-gradient(180deg,#120a05,var(--back) 30%,#3a2415);border-radius:3px 3px 0 0;min-height:290px;padding:22px 16px 0;display:flex;align-items:flex-end;gap:6px;box-shadow:inset 0 10px 18px #000a,inset 10px 0 14px #0006,inset -10px 0 14px #0006;overflow:hidden}
-.board{height:20px;background:linear-gradient(180deg,var(--woodhi),#7c5230 40%,var(--woodlo));border-radius:0 0 3px 3px;margin:0 -6px;box-shadow:0 2px 0 #2a180c}
-.foot{height:14px}
-.book{--c:#3a6;position:relative;flex:none;width:var(--w,68px);height:var(--h,200px);border-radius:5px 5px 2px 2px;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 0 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 60%,#000) 0,var(--c) 14%,color-mix(in srgb,var(--c) 75%,#fff) 42%,var(--c) 70%,color-mix(in srgb,var(--c) 55%,#000) 100%);box-shadow:3px 0 6px #0008;transition:transform .2s ease,box-shadow .2s}
-.book::before,.book::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--brass);box-shadow:0 5px 0 #e3c06599}
-.book::before{top:10px}.book::after{bottom:16px;box-shadow:0 -5px 0 #e3c06599}
-.book .t{writing-mode:vertical-rl;font-size:19px;font-weight:600;letter-spacing:.02em;white-space:nowrap;text-shadow:0 1px 2px #0007}
-.book svg{width:34px;height:34px;flex:none}
-.book:hover,.book:focus-visible{transform:translateY(-14px);box-shadow:3px 8px 12px #000a}
-.book:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.deco{flex:none;align-self:flex-end;margin-left:auto;pointer-events:none}
-.blurb{margin:12px 4px 0;color:var(--soft);min-height:3em;max-width:70ch}
-.blurb b{color:var(--ink)}
-.empty .shelf{justify-content:center;align-items:flex-end;gap:0}
-.ghost{flex:none;width:58px;border:2px dashed #ffffff26;border-bottom:0;border-radius:5px 5px 0 0;margin:0 3px}
-.sign{align-self:center;margin:0 18px 30px;background:#fbf6e9;color:#3a2410;padding:14px 22px;border-radius:4px;font-size:clamp(22px,3vw,28px);font-weight:600;line-height:1.1;text-align:center;transform:rotate(-3deg);box-shadow:0 6px 12px #0008}
-.sign small{display:block;font-family:Nunito,sans-serif;font-size:14px;font-weight:800;color:#6b5236;margin-top:4px}
-footer{margin-top:20px;color:var(--soft);font-size:14px;text-align:center}
-@media (max-width:520px){.shelf{padding:18px 10px 0;gap:4px;min-height:230px}.book{--w:58px}.book .t{font-size:18px}.deco{display:none}.ghost:nth-child(n+4){display:none}.sign{margin:0 8px 24px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+h1,h2,.t,.lab,.sign{font-family:Fredoka,Nunito,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:clamp(24px,5vw,52px) max(4vw,16px) 40px}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.05;margin:0 0 8px}
+.intro{color:var(--soft);max-width:60ch;margin:0 0 30px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<style>
+/* bookcase */
+.case{margin-bottom:40px}
+.frame{position:relative;border-radius:10px;padding:0 16px;background:
+  repeating-linear-gradient(92deg,#00000014 0 1px,transparent 1px 6px,#ffffff08 6px 7px,transparent 7px 17px),
+  repeating-linear-gradient(88deg,transparent 0 40px,#0000001a 40px 42px,transparent 42px 90px),
+  linear-gradient(180deg,#7a4b2b,var(--wood) 40%,#5a361d);
+  box-shadow:0 22px 34px #000a,inset 0 2px 0 #ffffff22,inset 0 -3px 0 #0006}
+.top{display:flex;justify-content:center;padding:14px 0 12px}
+.plate{background:linear-gradient(180deg,#f6dd92,var(--brass) 45%,#a87b25);color:#3a2410;border-radius:6px;padding:6px 26px 7px;text-align:center;box-shadow:inset 0 1px 0 #fff9,0 2px 0 #3a2410,0 5px 10px #0007;position:relative}
+.plate::before,.plate::after{content:"";position:absolute;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d8b25a,#6a4a12)}
+.plate::before{left:9px}.plate::after{right:9px}
+.plate h2{margin:0;font-size:clamp(23px,3vw,29px);line-height:1.1}
+.plate span{display:block;font-size:13px;font-weight:800;opacity:.85}
+.shelf{position:relative;min-height:336px;padding:26px 18px 0;display:flex;align-items:flex-end;gap:3px;overflow:hidden;border-radius:3px 3px 0 0;
+  background:radial-gradient(120% 70% at 50% 0,#5a3a22 0,transparent 70%),
+  repeating-linear-gradient(90deg,#00000030 0 2px,transparent 2px 120px),
+  linear-gradient(180deg,#140a04,#2b190d 25%,#3b2413);
+  box-shadow:inset 0 14px 22px #000c,inset 14px 0 18px #0008,inset -14px 0 18px #0008}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:linear-gradient(0deg,#0009,transparent);pointer-events:none}
+.lip{position:relative;height:28px;margin:0 -8px;border-radius:0 0 4px 4px;
+  background:repeating-linear-gradient(91deg,#00000018 0 1px,transparent 1px 9px),linear-gradient(180deg,#c08a52 0,#c08a52 5px,#8a5a32 6px,#74482a 60%,var(--woodlo));
+  box-shadow:0 3px 0 #2a170a,0 8px 14px #0008}
+.foot{height:16px}
+.blurb{margin:12px 4px 0;color:var(--soft);min-height:3em;max-width:72ch}
+.blurb b{color:var(--ink)}
+</style>
+<style>
+/* books */
+.book{--c:#3a6;position:relative;flex:none;width:var(--w,68px);height:var(--h,220px);border-radius:4px 4px 2px 2px;color:#fff;text-decoration:none;display:flex;flex-direction:column;align-items:center;padding:24px 0 58px;
+  background:
+   repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 3px),
+   linear-gradient(90deg,#0000008c 0,#00000033 6%,#ffffff1f 22%,#ffffff33 34%,#ffffff0a 52%,#00000026 80%,#00000080 100%),
+   var(--c);
+  box-shadow:inset 0 2px 0 #ffffff30,2px 0 0 #0006,4px 2px 8px #0009;transition:transform .2s ease,box-shadow .2s ease;transform-origin:bottom center}
+.book::before,.book::after{content:"";position:absolute;left:3px;right:3px;height:2px;background:linear-gradient(90deg,#8a6a20,#f2d27a 35%,#c9a24a 70%,#7a5a18)}
+.book::before{top:12px;box-shadow:0 6px 0 #d9b75c}
+.book::after{bottom:50px;box-shadow:0 -6px 0 #d9b75c}
+.t{writing-mode:vertical-rl;font-size:17px;font-weight:600;letter-spacing:.03em;white-space:nowrap;text-shadow:0 1px 1px #0009,0 0 1px #0006;flex:1;display:flex;align-items:center}
+.book svg{width:28px;height:28px;flex:none;margin:2px 0 8px;opacity:.95;order:-1}
+.lab{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:42px;padding:2px 0 1px;border-radius:3px;background:linear-gradient(180deg,#fffdf6,#ece5d3);color:#1d1d1d;text-align:center;line-height:1;box-shadow:0 1px 2px #0007;border:1px solid #c9bfa8}
+.lab small{display:block;font-size:8.5px;font-weight:600;letter-spacing:.08em;color:#555}
+.lab b{display:block;font-size:17px;font-weight:600}
+.lab.l20{border-top:4px solid #2f74c9}.lab.l30{border-top:4px solid #c9342f}
+.book:hover,.book:focus-visible{transform:translateY(-16px);box-shadow:inset 0 2px 0 #ffffff30,2px 0 0 #0006,4px 14px 16px #000b}
+.book:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.book.lean{transform:rotate(-6deg) translateX(6px);margin-left:8px}
+.book.lean:hover,.book.lean:focus-visible{transform:rotate(0) translateY(-16px)}
+.deco{flex:none;align-self:flex-end;margin-left:auto;pointer-events:none;position:relative;z-index:1}
+.end{flex:none;align-self:flex-end;width:16px;height:120px;border-radius:3px 3px 0 0;background:linear-gradient(90deg,#3c4652,#8a97a5 40%,#4c5865);box-shadow:3px 2px 6px #0008;margin-left:4px}
+.key{display:flex;gap:16px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin:-14px 0 26px}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{width:22px;height:14px;border-radius:2px;background:#fffdf6;display:inline-block}
+.key .k20{border-top:4px solid #2f74c9}.key .k30{border-top:4px solid #c9342f}
+/* empty shelf */
+.empty .shelf{justify-content:center;gap:0}
+.ghost{flex:none;width:58px;border:2px dashed #ffffff22;border-bottom:0;border-radius:5px 5px 0 0;margin:0 3px}
+.sign{align-self:center;margin:0 18px 34px;background:#fbf6e9;color:#3a2410;padding:14px 22px;border-radius:3px;font-size:clamp(22px,3vw,28px);font-weight:600;line-height:1.1;text-align:center;transform:rotate(-3deg);box-shadow:0 6px 12px #0008;position:relative}
+.sign::before{content:"";position:absolute;top:-7px;left:50%;width:36px;height:14px;margin-left:-18px;background:#f3e7b0cc;transform:rotate(4deg)}
+.sign small{display:block;font-family:Nunito,sans-serif;font-size:14px;font-weight:800;color:#6b5236;margin-top:4px}
+footer{margin-top:20px;color:var(--soft);font-size:14px;text-align:center}
+@media (max-width:560px){.shelf{padding:20px 8px 0;gap:2px;min-height:260px}.book{--w:52px!important}.t{font-size:15px}.book svg{width:24px;height:24px}.lab{width:38px}.deco,.end{display:none}.ghost:nth-child(n+4){display:none}.sign{margin:0 8px 26px}}
+</style>
 <div class="wrap">
   <header>
-    <h1>Choose a game</h1>
-    <p class="intro">Find your course's shelf and pick a book to play.</p>
+    <h1>Science Labs</h1>
+    <p class="intro">Find your subject's shelf, check the label on the spine for your course, and pick a book to play.</p>
+    <div class="key"><span><i class="k20"></i>Label 20 = Biology 20 / Physics 20</span><span><i class="k30"></i>Label 30 = Biology 30 / Physics 30</span></div>
   </header>
 
-  <section class="case" id="bio20" aria-labelledby="h20">
+  <section class="case" id="biology" aria-labelledby="hbio">
     <div class="frame">
-      <div class="top"><div class="plate"><h2 id="h20">Biology 20</h2><span>1 game</span></div></div>
+      <div class="top"><div class="plate"><h2 id="hbio">Biology</h2><span>5 games</span></div></div>
       <div class="shelf">
-        <a class="book" href="electron-odyssey.html" style="--c:#1f8a4c;--h:262px;--w:72px" data-d="Photosynthesis and cellular respiration. Travel as an electron through the chloroplast and the mitochondrion. Play the full journey, or just one half.">
+        <a class="book" href="electron-odyssey.html" style="--c:#1d7f46;--h:290px;--w:72px" data-d="Biology 20. Photosynthesis and cellular respiration. Travel as an electron through the chloroplast and the mitochondrion. Play the full journey, or just one half.">
           <span class="t">Electron Odyssey</span>
           <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="16" ry="11" fill="none" stroke="#fff" stroke-width="2.5"/><g fill="#fff"><rect x="10" y="15" width="7" height="2.5" rx="1.2"/><rect x="10" y="19" width="7" height="2.5" rx="1.2"/><rect x="10" y="23" width="7" height="2.5" rx="1.2"/><rect x="21" y="15" width="8" height="2.5" rx="1.2"/><rect x="21" y="19" width="8" height="2.5" rx="1.2"/><rect x="21" y="23" width="8" height="2.5" rx="1.2"/></g></svg>
+          <span class="lab l20"><small>BIO</small><b>20</b></span>
         </a>
-        <svg class="deco" width="96" height="120" viewBox="0 0 96 120" aria-hidden="true"><path d="M48 64C34 52 18 50 8 56c12 2 24 6 36 14M48 62c4-18 14-30 30-34-6 12-14 24-26 36M48 66C46 44 36 26 22 18c4 16 12 32 24 46" fill="#3fa05a"/><path d="M48 66c2-14 2-26-2-40" stroke="#2c7a43" stroke-width="3" fill="none"/><path d="M26 70h44l-6 48H32z" fill="#b5532b"/><rect x="22" y="66" width="52" height="10" rx="2" fill="#cf6a3c"/></svg>
-      </div>
-      <div class="board"></div><div class="foot"></div>
-    </div>
-    <p class="blurb" aria-live="polite"></p>
-  </section>
-
-  <section class="case" id="bio30" aria-labelledby="h30">
-    <div class="frame">
-      <div class="top"><div class="plate"><h2 id="h30">Biology 30</h2><span>4 games</span></div></div>
-      <div class="shelf">
-        <a class="book" href="mitosis-lab.html" style="--c:#5b3fb0;--h:226px;--w:74px" data-d="Unit 3A, cell division. Work through ten microscopes on mitosis, stem cells, cloning, cancer and teratogens, then take the Unit 3A exam. Saves your progress in this browser, so use the same device each time.">
+        <a class="book" href="mitosis-lab.html" style="--c:#5233a6;--h:254px;--w:74px" data-d="Biology 30, Unit 3A, cell division. Work through ten microscopes on mitosis, stem cells, cloning, cancer and teratogens, then take the Unit 3A exam. Saves your progress in this browser, so use the same device each time.">
           <span class="t">Mitosis Lab</span>
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="20" r="9" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="27" cy="20" r="9" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M10 16l6 8M16 16l-6 8M24 16l6 8M30 16l-6 8" stroke="#fff" stroke-width="2"/></svg>
+          <span class="lab l30"><small>BIO</small><b>30</b></span>
         </a>
-        <a class="book" href="clinic-dash.html" style="--c:#0f7a7e;--h:206px;--w:66px" data-d="Reproduction and STIs. Run a busy clinic: seat patients, use the lab and the reference wall, and keep the waiting room moving.">
-          <span class="t">Clinic Dash</span>
-          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="5" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M20 13v14M13 20h14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
-        </a>
-        <a class="book" href="karyotype-lab.html" style="--c:#c4501a;--h:232px;--w:70px" data-d="Karyotypes and nondisjunction. Match chromosomes to their partners under the microscope, then diagnose six patients and explain how the error happened in meiosis.">
+        <a class="book" href="karyotype-lab.html" style="--c:#b8481a;--h:268px;--w:68px" data-d="Biology 30. Karyotypes and nondisjunction. Match chromosomes to their partners under the microscope, then diagnose six patients and explain how the error happened in meiosis.">
           <span class="t">Karyotype Lab</span>
           <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M10 9c3 6 3 16 0 22M16 9c-3 6-3 16 0 22"/><path d="M25 13c2 4 2 10 0 14M30 13c-2 4-2 10 0 14"/></g></svg>
+          <span class="lab l30"><small>BIO</small><b>30</b></span>
         </a>
-        <a class="book" href="alien-genetics-creator.html" style="--c:#4f8a1c;--h:244px;--w:72px" data-d="Genetics review. Build an alien one allele at a time and watch its phenotype change, match a target alien in ten rounds, then flip coins in the Breeding Lab to make a baby.">
+        <a class="book" href="alien-genetics-creator.html" style="--c:#4c8519;--h:276px;--w:70px" data-d="Biology 30. Genetics review. Build an alien one allele at a time and watch its phenotype change, match a target alien in ten rounds, then flip coins in the Breeding Lab to make a baby.">
           <span class="t">Alien Genetics</span>
           <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M14 11l-4-6M26 11l4-6"/><ellipse cx="20" cy="22" rx="12" ry="11"/></g><circle cx="15.5" cy="20" r="3" fill="#fff"/><circle cx="24.5" cy="20" r="3" fill="#fff"/><path d="M15 27q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+          <span class="lab l30"><small>BIO</small><b>30</b></span>
         </a>
-        <svg class="deco" width="92" height="130" viewBox="0 0 92 130" aria-hidden="true"><rect x="14" y="118" width="64" height="10" rx="3" fill="#3b4652"/><rect x="40" y="70" width="10" height="48" fill="#5b6773"/><path d="M58 30l-22 50" stroke="#8c99a6" stroke-width="12" stroke-linecap="round"/><rect x="50" y="10" width="14" height="22" rx="3" transform="rotate(24 57 21)" fill="#c9d3dc"/><rect x="24" y="84" width="40" height="6" rx="2" fill="#8c99a6"/><path d="M50 70c18 0 22 22 6 34" stroke="#5b6773" stroke-width="8" fill="none"/></svg>
+        <a class="book lean" href="clinic-dash.html" style="--c:#0d6f73;--h:244px;--w:66px" data-d="Biology 30. Reproduction and STIs. Run a busy clinic: seat patients, use the lab and the reference wall, and keep the waiting room moving.">
+          <span class="t">Clinic Dash</span>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="5" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M20 13v14M13 20h14" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <span class="lab l30"><small>BIO</small><b>30</b></span>
+        </a>
+        <svg class="deco" width="92" height="132" viewBox="0 0 92 132" aria-hidden="true"><ellipse cx="46" cy="128" rx="34" ry="4" fill="#0008"/><rect x="14" y="118" width="64" height="10" rx="3" fill="#3b4652"/><rect x="40" y="70" width="10" height="48" fill="#5b6773"/><path d="M58 30l-22 50" stroke="#8c99a6" stroke-width="12" stroke-linecap="round"/><rect x="50" y="10" width="14" height="22" rx="3" transform="rotate(24 57 21)" fill="#c9d3dc"/><rect x="24" y="84" width="40" height="6" rx="2" fill="#8c99a6"/><path d="M50 70c18 0 22 22 6 34" stroke="#5b6773" stroke-width="8" fill="none"/></svg>
       </div>
-      <div class="board"></div><div class="foot"></div>
+      <div class="lip"></div><div class="foot"></div>
     </div>
     <p class="blurb" aria-live="polite"></p>
   </section>
 
-  <section class="case empty" id="physics30" aria-labelledby="hp30">
+  <section class="case empty" id="physics" aria-labelledby="hphys">
     <div class="frame">
-      <div class="top"><div class="plate"><h2 id="hp30">Physics 30</h2><span>No games yet</span></div></div>
+      <div class="top"><div class="plate"><h2 id="hphys">Physics</h2><span>No games yet</span></div></div>
       <div class="shelf">
-        <span class="ghost" style="height:170px" aria-hidden="true"></span>
-        <span class="ghost" style="height:196px" aria-hidden="true"></span>
+        <span class="ghost" style="height:178px" aria-hidden="true"></span>
+        <span class="ghost" style="height:204px" aria-hidden="true"></span>
         <div class="sign">Coming soon<small>New games are on the way</small></div>
-        <span class="ghost" style="height:184px" aria-hidden="true"></span>
-        <span class="ghost" style="height:160px" aria-hidden="true"></span>
+        <span class="ghost" style="height:190px" aria-hidden="true"></span>
+        <span class="ghost" style="height:166px" aria-hidden="true"></span>
       </div>
-      <div class="board"></div><div class="foot"></div>
+      <div class="lip"></div><div class="foot"></div>
     </div>
   </section>
 
-  <footer>Biology 20, Biology 30 and Physics 30 · Alberta</footer>
+  <footer>Science Labs · Biology and Physics · Alberta</footer>
 </div>
 <script>
 {
